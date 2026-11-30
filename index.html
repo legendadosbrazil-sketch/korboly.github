@@ -279,6 +279,17 @@ details .mu a,.ul{border-bottom:1px solid var(--muted)}
 .dclq{font-style:normal}
 @media(max-width:600px){.rvq{font-size:20px}.rvm::after{display:none}}
 .rvw{padding-bottom:clamp(40px,6vw,80px)}.rvs{padding-bottom:20px}
+/* notas olfativas */
+.nts{border-top:1px solid var(--line);padding-top:16px;margin-top:2px}
+.nts .lbl{color:var(--muted)}
+.ntf{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:14px}
+.ntf b{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:22px;color:var(--ink)}
+.ntf .lbl{color:var(--accent)}
+.ntp{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.ntp li{display:grid;grid-template-columns:92px 1fr;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+.ntp li:last-child{border-bottom:0}
+.ntp em{font-style:normal;color:var(--muted)}
+.ntp span{font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.2;color:var(--ink)}
 </style>
 <link rel="stylesheet" href="css/site.css?v=20261117h">
 </head>
@@ -322,6 +333,7 @@ details .mu a,.ul{border-bottom:1px solid var(--muted)}
 <div class="m"><span class="d2" id="d2"></span></div>
 <div class="m"><span class="lbl d3" id="d3"></span></div>
 <div class="m"><span class="d4" id="d4"></span></div>
+<div class="m"><div class="nts" id="nts" hidden></div></div>
 
 <div class="m"><a class="buy lbl" id="d6" href="#">Comprar</a></div>
 <div class="oos" id="oos" hidden>
@@ -625,5 +637,14 @@ var D=document.getElementById('dcl'),DR=document.getElementById('dclr'),DQ=docum
 function fill(){if(!D||!B6)return;var slug=B6.getAttribute('data-slug');var arr=R.filter(function(r){return r.slug===slug});if(!arr.length){D.hidden=true;return}DR.innerHTML='';arr.forEach(function(r,i){var b=document.createElement('button');b.type='button';b.className='dclt';b.setAttribute('aria-label','Ver avaliação '+(i+1));var im=document.createElement('img');im.alt='';im.loading='lazy';im.src=r.type==='video'?r.poster:r.src;b.appendChild(im);if(r.type==='video'){var pv=document.createElement('span');pv.className='pv';b.appendChild(pv)}b.addEventListener('click',function(){open(arr,i)});DR.appendChild(b)});DQ.textContent='“'+arr[0].q+'”';D.hidden=false}
 if(B6&&'MutationObserver' in window){new MutationObserver(fill).observe(B6,{attributes:true,attributeFilter:['data-slug']})}fill();
 })();</script>
+<script>(function(){var NOTAS={
+evora:{familia:'Oriental Floral',tipo:'Feminino',conc:'Parfum · 20% de concentração',cabeca:'Cardamomo',corpo:'Ylang-ylang',fundo:'Absoluto de baunilha'}
+};
+var B6=document.getElementById('d6'),N=document.getElementById('nts');if(!B6||!N)return;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function fill(){var n=NOTAS[B6.getAttribute('data-slug')];N.innerHTML='';if(!n){N.hidden=true;return}
+var f=el('div','ntf');f.appendChild(el('span','lbl','Família olfativa'));f.appendChild(el('b','',n.familia));var meta=[n.tipo,n.conc].filter(Boolean).join(' · ');if(meta)f.appendChild(el('span','lbl d3',meta));N.appendChild(f);
+var ul=el('ul','ntp');[['Cabeça',n.cabeca],['Corpo',n.corpo],['Fundo',n.fundo]].forEach(function(r){if(!r[1])return;var li=el('li');li.appendChild(el('em','lbl',r[0]));li.appendChild(el('span','',r[1]));ul.appendChild(li)});N.appendChild(ul);N.hidden=false}
+if('MutationObserver' in window)new MutationObserver(fill).observe(B6,{attributes:true,attributeFilter:['data-slug']});fill()})();</script>
 </body>
 </html>
