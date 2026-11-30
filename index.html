@@ -638,13 +638,15 @@ function fill(){if(!D||!B6)return;var slug=B6.getAttribute('data-slug');var arr=
 if(B6&&'MutationObserver' in window){new MutationObserver(fill).observe(B6,{attributes:true,attributeFilter:['data-slug']})}fill();
 })();</script>
 <script>(function(){var NOTAS={
-evora:{familia:'Oriental Floral',tipo:'Feminino',conc:'Parfum · 20% de concentração',cabeca:'Cardamomo',corpo:'Ylang-ylang',fundo:'Absoluto de baunilha'}
+evora:{familia:'Oriental Floral',tipo:'Feminino',conc:'Parfum · 20% de concentração',cabeca:'Cardamomo',corpo:'Ylang-ylang',fundo:'Absoluto de baunilha'},
+haitz:{familia:'Amadeirado Couro',tipo:'Masculino',conc:'Parfum · 25% de concentração',cabeca:'Maçã, abacaxi, tangerina',corpo:'Rosa, jasmim, baunilha',fundo:'Musk, couro, patchouli, âmbar gris, musgo de carvalho'},
+'dark-luxury':{conc:'Parfum · 30% de concentração'}
 };
 var B6=document.getElementById('d6'),N=document.getElementById('nts');if(!B6||!N)return;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function fill(){var n=NOTAS[B6.getAttribute('data-slug')];N.innerHTML='';if(!n){N.hidden=true;return}
-var f=el('div','ntf');f.appendChild(el('span','lbl','Família olfativa'));f.appendChild(el('b','',n.familia));var meta=[n.tipo,n.conc].filter(Boolean).join(' · ');if(meta)f.appendChild(el('span','lbl d3',meta));N.appendChild(f);
-var ul=el('ul','ntp');[['Cabeça',n.cabeca],['Corpo',n.corpo],['Fundo',n.fundo]].forEach(function(r){if(!r[1])return;var li=el('li');li.appendChild(el('em','lbl',r[0]));li.appendChild(el('span','',r[1]));ul.appendChild(li)});N.appendChild(ul);N.hidden=false}
+var f=el('div','ntf');if(n.familia){f.appendChild(el('span','lbl','Família olfativa'));f.appendChild(el('b','',n.familia))}var meta=[n.tipo,n.conc].filter(Boolean).join(' · ');if(meta)f.appendChild(el('span','lbl d3',meta));N.appendChild(f);
+var ul=el('ul','ntp');[['Cabeça',n.cabeca],['Corpo',n.corpo],['Fundo',n.fundo]].forEach(function(r){if(!r[1])return;var li=el('li');li.appendChild(el('em','lbl',r[0]));li.appendChild(el('span','',r[1]));ul.appendChild(li)});if(ul.children.length)N.appendChild(ul);else f.style.marginBottom='0';N.hidden=false}
 if('MutationObserver' in window)new MutationObserver(fill).observe(B6,{attributes:true,attributeFilter:['data-slug']});fill()})();</script>
 </body>
 </html>
